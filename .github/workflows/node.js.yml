@@ -29,14 +29,14 @@ jobs:
     - name: 변경된 파일만 EC2에 동기화
       run: |
         rsync -avz --delete \
-          -e "ssh -o StrictHostKeyChecking-no" \
+          -e "ssh -o StrictHostKeyChecking=no" \
           --exclude '.git' \
           --exclude '.node_modules' \
           --exclude '.next' \
           ./ ubuntu@${{ secrets.HOST }}:/home/ubuntu/ex1117_next/
     - name: EC2접근과 도커 compose실행
       run: |
-        ssh -o StrictHostKeyChecking-no ubuntu@${{ secrets.HOST }} << 'EOF'
+        ssh -o StrictHostKeyChecking=no ubuntu@${{ secrets.HOST }} << 'EOF'
           cd /home/ubuntu/ex1117_next
           docker compose down
           docker compose up -d --build
