@@ -1,0 +1,26 @@
+services:
+  frontend:
+    build:
+      dockerfile: ./Dockerfile
+    container_name: frontend
+    networks:
+      - hi_net
+  
+  nginx:
+    image: nginx:alpine
+    container_name: nginx
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/nginx.conf:ro # ro: read only
+      # /etc/nginx/nginx.conf의 역할을 ./nginx/default.conf로 해주세요
+
+    ports:
+      - "80:80"
+    depends_on:
+      - frontend
+    networks:
+      - hi_net
+    restart: always
+
+networks:
+  hi_net:
+    driver: bridge
