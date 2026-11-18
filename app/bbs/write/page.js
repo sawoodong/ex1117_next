@@ -20,7 +20,7 @@ export default function Write(){
     const [vo, setVo] = useState({ // {}: 하나의 객체
         title: "",
         content: "",
-        author: "2"
+        author: ""
     })
 
     function changeVO(e){ // 무언가 하나 입력할 때마다 수행
